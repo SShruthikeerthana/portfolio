@@ -3,15 +3,18 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, ExternalLink } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Code2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const emailAddress = "shruthikeerthana698@gmail.com";
+const leetcodeUrl = "https://leetcode.com/u/Shruthikeerthana19/";
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "shruthikeerthana698@gmail.com",
-    href: "mailto:shruthikeerthana698@gmail.com",
+    value: emailAddress,
+    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`,
   },
   {
     icon: Phone,
@@ -38,6 +41,11 @@ const socialLinks = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/shruthi-keerthana-18b6182b2/",
   },
+  {
+    icon: Code2,
+    label: "LeetCode",
+    href: leetcodeUrl,
+  },
 ];
 
 export function Contact() {
@@ -51,9 +59,19 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Create mailto link with form data
-    const mailtoLink = `mailto:shruthikeerthana698@gmail.com?subject=Portfolio Contact from ${formState.name}&body=${encodeURIComponent(formState.message)}%0A%0AFrom: ${formState.email}`;
-    window.location.href = mailtoLink;
+
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+    const composeParams = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: emailAddress,
+      su: `Portfolio Contact from ${name}`,
+      body: `${message}\n\nFrom: ${name}\nEmail: ${email}`,
+    });
+
+    window.open(`https://mail.google.com/mail/?${composeParams.toString()}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -118,7 +136,7 @@ export function Contact() {
             </div>
 
             <h3 className="text-xl font-semibold mb-6">Connect With Me</h3>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4">
               {socialLinks.map((link, index) => (
                 <motion.a
                   key={link.label}

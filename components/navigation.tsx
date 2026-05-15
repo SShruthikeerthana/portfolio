@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Menu, X, Github, Linkedin, Code2, Mail, Phone } from "lucide-react";
+
+const leetcodeUrl = "https://leetcode.com/u/Shruthikeerthana19/";
 
 const navItems = [
   { name: "About", href: "#about" },
@@ -110,6 +112,16 @@ export function Navigation() {
               >
                 <Linkedin size={20} />
               </motion.a>
+              <motion.a
+                href={leetcodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, y: -2 }}
+                whileTap={{ scale: 0.9 }}
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Code2 size={20} />
+              </motion.a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -164,6 +176,14 @@ export function Navigation() {
                   className="text-muted-foreground hover:text-primary"
                 >
                   <Linkedin size={28} />
+                </a>
+                <a
+                  href={leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary"
+                >
+                  <Code2 size={28} />
                 </a>
                 <a
                   href="mailto:shruthikeerthana698@gmail.com"

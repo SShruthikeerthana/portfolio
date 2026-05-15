@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Code2, Mail, Heart } from "lucide-react";
+
+const leetcodeUrl = "https://leetcode.com/u/Shruthikeerthana19/";
 
 export function Footer() {
   return (
@@ -47,6 +49,15 @@ export function Footer() {
               className="w-10 h-10 bg-card border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all"
             >
               <Linkedin size={18} />
+            </motion.a>
+            <motion.a
+              href={leetcodeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
+              className="w-10 h-10 bg-card border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all"
+            >
+              <Code2 size={18} />
             </motion.a>
             <motion.a
               href="mailto:shruthikeerthana698@gmail.com"

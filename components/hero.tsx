@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, ArrowDown, FileText } from "lucide-react";
+import { MapPin, ArrowDown, ArrowRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
@@ -16,6 +16,10 @@ const backgroundElements = [
 export function Hero() {
   const handleViewResume = () => {
     window.open("https://blobs.vusercontent.net/blob/Shruthi_Keerthana_DSCE-xpqZLftOXmWaz8Te5IkEtmLeLtzLhK.pdf", "_blank");
+  };
+
+  const handleContactClick = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -136,17 +140,15 @@ export function Hero() {
               transition={{ delay: 0.7 }}
               className="flex flex-wrap gap-4"
             >
-              <Button asChild size="lg" className="group">
-                <a href="#contact">
-                  Get in Touch
-                  <motion.span
-                    className="ml-2"
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.5 }}
-                  >
-                    →
-                  </motion.span>
-                </a>
+              <Button type="button" size="lg" className="group" onClick={handleContactClick}>
+                Get in Touch
+                <motion.span
+                  className="ml-2"
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.5 }}
+                >
+                  <ArrowRight size={18} />
+                </motion.span>
               </Button>
               <Button variant="outline" size="lg" onClick={handleViewResume}>
                 <FileText size={18} className="mr-2" />
